@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr. Vivekanandan A K — Materials Scientist & Nanotechnology Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #080c12;
+    --bg2: #0d1420;
+    --bg3: #111928;
+    --surface: #141e2e;
+    --surface2: #1a2640;
+    --border: rgba(100,160,255,0.12);
+    --border2: rgba(100,160,255,0.2);
+    --accent: #4a9eff;
+    --accent2: #7bc3ff;
+    --accent-gold: #c9a84c;
+    --accent-gold2: #f0d080;
+    --text: #e8edf5;
+    --text2: #a8b8d0;
+    --text3: #6a80a0;
+    --heading-font: 'Cormorant Garamond', serif;
+    --body-font: 'DM Sans', sans-serif;
+    --glow: 0 0 40px rgba(74,158,255,0.15);
+    --glow-gold: 0 0 30px rgba(201,168,76,0.2);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(8,12,18,0.8);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 12px 5%; }
+
+  .nav-logo {
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent-gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text2); transition: all 0.3s; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,158,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    bottom: -50px; left: 10%;
+    animation-delay: -3s;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  /* Grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(74,158,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--heading-font);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+
+  .hero-title {
+    font-family: var(--heading-font);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    color: var(--text2);
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+  .stat { border-left: 2px solid var(--accent-gold); padding-left: 16px; }
+  .stat-num {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 30px rgba(74,158,255,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--accent2);
+    box-shadow: 0 0 40px rgba(74,158,255,0.5);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 100px 5%; }
+  section:nth-child(odd) { background: var(--bg); }
+  section:nth-child(even) { background: var(--bg2); }
+
+  .section-header {
+    margin-bottom: 60px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--accent-gold); }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== ABOUT ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--text2);
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .highlight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  .highlight-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+    transform: translateX(4px);
+  }
+  .highlight-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(74,158,255,0.15), rgba(74,158,255,0.05));
+    border: 1px solid rgba(74,158,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .highlight-content h4 {
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .highlight-content p {
+    font-size: 0.85rem;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent), var(--accent-gold), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 44px;
+    padding-bottom: 50px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -6px; top: 6px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .timeline-dot.gold { background: var(--accent-gold); box-shadow: 0 0 12px var(--accent-gold); }
+  .timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(74,158,255,0.1);
+    border: 1px solid rgba(74,158,255,0.2);
+    padding: 3px 12px;
+    border-radius: 100px;
+  }
+  .timeline-badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .timeline-role {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .timeline-org {
+    font-size: 0.9rem;
+    color: var(--accent2);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .timeline-desc {
+    color: var(--text2);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+  .timeline-desc ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .timeline-desc ul li::before {
+    content: '→';
+    color: var(--accent);
+    margin-right: 10px;
+    font-size: 0.8rem;
+  }
+
+  /* ===== EDUCATION CARDS ===== */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+  }
+  .edu-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+    transform: translateY(-4px);
+  }
+  .edu-degree {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+  .edu-field {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .edu-school {
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .edu-year {
+    font-size: 0.8rem;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .edu-thesis {
+    font-size: 0.83rem;
+    color: var(--text3);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    font-style: italic;
+  }
+  .edu-thesis strong { color: var(--text2); font-style: normal; }
+
+  /* ===== PUBLICATIONS ===== */
+  .pub-list { display: flex; flex-direction: column; gap: 20px; }
+  .pub-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pub-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+    transform: translateX(6px);
+  }
+  .pub-num {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: rgba(74,158,255,0.2);
+    min-width: 40px;
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .pub-content { flex: 1; }
+  .pub-title {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pub-journal {
+    font-size: 0.8rem;
+    color: var(--text3);
+    font-style: italic;
+  }
+  .pub-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .pub-tag.q1 {
+    background: rgba(52,211,153,0.12);
+    color: #34d399;
+    border: 1px solid rgba(52,211,153,0.25);
+  }
+  .pub-tag.q2 {
+    background: rgba(74,158,255,0.12);
+    color: var(--accent2);
+    border: 1px solid rgba(74,158,255,0.25);
+  }
+  .pub-tag.year {
+    background: rgba(201,168,76,0.1);
+    color: var(--accent-gold2);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .pub-if {
+    font-size: 0.72rem;
+    color: var(--text3);
+    background: var(--bg3);
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: all 0.25s;
+  }
+  .skill-group:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+  }
+  .skill-group-title {
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skill-group-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(74,158,255,0.15), rgba(74,158,255,0.05));
+    border: 1px solid rgba(74,158,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-tag {
+    font-size: 0.8rem;
+    color: var(--text2);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    background: rgba(74,158,255,0.08);
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(74,158,255,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+    transform: translateY(-6px);
+  }
+  .project-card:hover::after { opacity: 1; }
+  .project-tag-area {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .proj-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(201,168,76,0.1);
+    color: var(--accent-gold);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .proj-tag.blue {
+    background: rgba(74,158,255,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(74,158,255,0.25);
+  }
+  .project-title {
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* ===== ACHIEVEMENTS ===== */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .achieve-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.25s;
+  }
+  .achieve-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: var(--glow-gold);
+    transform: translateY(-3px);
+  }
+  .achieve-icon { font-size: 1.8rem; }
+  .achieve-content h4 {
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .achieve-content p {
+    font-size: 0.84rem;
+    color: var(--text3);
+    line-height: 1.55;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-left h3 {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .contact-left p {
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text2);
+    text-decoration: none;
+    transition: all 0.2s;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    transform: translateX(4px);
+  }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(74,158,255,0.1);
+    border: 1px solid rgba(74,158,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-text { font-size: 0.9rem; }
+  .contact-right {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+  }
+  .contact-right h4 {
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .collab-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .collab-item:last-child { border-bottom: none; }
+  .collab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .collab-text { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+  .collab-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 36px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .footer-brand span { color: var(--accent-gold); }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text3);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  #backTop {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    width: 44px; height: 44px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 50;
+    font-size: 1.1rem;
+  }
+  #backTop.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+  #backTop:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 24px; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bg2); padding: 20px 5%; gap: 16px; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    section { padding: 70px 5%; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { flex-wrap: wrap; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 2.8rem; }
+  }
+
+  /* Divider */
+  .divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+    margin-top: 20px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Dr. <span>Vivek</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Researcher · Educator · Innovator</div>
+    <h1 class="hero-name">Dr. Vivekanandan<br /><em>A K</em></h1>
+    <p class="hero-title">Materials Scientist &amp; Nanotechnology Researcher</p>
+    <p class="hero-desc">
+      11+ years bridging aerospace materials, nanotechnology, and ultrasonic-assisted manufacturing.
+      Postdoctoral Researcher at National Tsing Hua University, Taiwan — advancing high-entropy materials
+      via state-of-the-art additive manufacturing.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Q1 Publications</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">11+</span>
+        <span class="stat-label">Years Research</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Institutions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Countries</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">View Publications</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      <a href="mailto:vivekak77@gmail.com" class="btn btn-outline">⬇ Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Profile</div>
+      <h2 class="section-title">About <em>Me</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I am an experienced researcher and academic specializing in aerospace materials,
+          nanotechnology, and ultrasonic-assisted manufacturing. Holding a Ph.D. in Mechanical Engineering
+          from National Taiwan University of Science and Technology, I have completed multiple postdoctoral
+          stints in Taiwan's leading research institutions.
+        </p>
+        <p>
+          My research focuses on developing high-performance functional nanomaterials — from single
+          nanowire thermoelectric devices to hybrid metal oxide nanostructures — with applications in
+          gas sensing, electrochemical detection, energy harvesting, and corrosion protection.
+        </p>
+        <p>
+          Beyond the lab, I am a committed educator having taught at the undergraduate and graduate levels
+          in India and Taiwan, and an active reviewer for top-tier journals including the Journal of Alloys
+          and Compounds and Electrochimica Acta.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card reveal reveal-delay-1">
+          <div class="highlight-icon">🔬</div>
+          <div class="highlight-content">
+            <h4>Nanofabrication Expert</h4>
+            <p>FIB, vacuum die-casting, AAO template synthesis, sonochemical methods for nanostructure development</p>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-2">
+          <div class="highlight-icon">✈️</div>
+          <div class="highlight-content">
+            <h4>Aerospace Materials</h4>
+            <p>Composite materials, corrosion protection, aircraft structural analysis, and surface engineering</p>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-3">
+          <div class="highlight-icon">📡</div>
+          <div class="highlight-content">
+            <h4>Sensor Technology</h4>
+            <p>Electrochemical, gas, and biosensing systems using advanced nanocomposite electrode materials</p>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-4">
+          <div class="highlight-icon">🌐</div>
+          <div class="highlight-content">
+            <h4>International Collaborations</h4>
+            <p>Active partnerships with Academia Sinica, NTUT, NYMC, and King Saudi University</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Career</div>
+      <h2 class="section-title">Academic &amp; Research <em>Experience</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Nov 2025 – Present</span>
+          <span class="timeline-badge">Current</span>
+        </div>
+        <div class="timeline-role">Postdoctoral Researcher — Material Science</div>
+        <div class="timeline-org">National Tsing Hua University, Taiwan</div>
+        <div class="timeline-desc">
+          Development and optimization of high-entropy materials utilizing state-of-the-art additive
+          manufacturing techniques to achieve superior material properties.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot gold"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Aug 2022 – Mar 2025</span>
+        </div>
+        <div class="timeline-role">Associate Professor — Aeronautical Engineering</div>
+        <div class="timeline-org">Annasaheb Dange College of Engineering and Technology, Maharashtra, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Taught aircraft structures, composite materials, and strength of materials</li>
+            <li>Conducted advanced research in aerospace materials; led funded projects on corrosion protection</li>
+            <li>Published high-impact journal articles in Q1 journals</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Mar 2022 – Jul 2022</span>
+        </div>
+        <div class="timeline-role">Postdoctoral Researcher — Material Science</div>
+        <div class="timeline-org">National Tsing Hua University, Taiwan</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Analyzed and developed thermoelectrical materials and devices for aircraft power system alternators</li>
+            <li>Designed ultrasonic tools for precision cutting and processing of micro components</li>
+            <li>Performed research, testing, data gathering, measurements, and engineering analysis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Apr 2021 – Feb 2022</span>
+        </div>
+        <div class="timeline-role">Postdoctoral Researcher — Material Science</div>
+        <div class="timeline-org">National Yang Ming Chiao Tung University, Taiwan</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Fabricated ZnO, SnO₂ &amp; InSb high-aspect-ratio single nanowire-based devices using vacuum die-casting and FIB techniques</li>
+            <li>Demonstrated enhanced electronic properties of single nanowire thermoelectric devices in collaboration with Academia Sinica</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot gold"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Feb 2017 – Mar 2021</span>
+        </div>
+        <div class="timeline-role">Research Assistant — Mechanical Engineering (PhD)</div>
+        <div class="timeline-org">National Taiwan University of Science and Technology, Taiwan</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Investigated non-linear ultrasonic irradiation behavior: cavitation effects, ultrasonic intensity, and temperature gradient estimation</li>
+            <li>Taught mechanical design engineering to undergraduate exchange students</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Jul 2015 – Dec 2016</span>
+        </div>
+        <div class="timeline-role">Assistant Professor — Aeronautical Engineering</div>
+        <div class="timeline-org">SAMS College of Engineering &amp; Technology, India</div>
+        <div class="timeline-desc">
+          Delivered lectures on strength of materials, composite materials, finite element methods, and thermodynamics.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">Jul 2013 – Dec 2014</span>
+        </div>
+        <div class="timeline-role">Assistant Professor — Aeronautical Engineering</div>
+        <div class="timeline-org">ECET, Coimbatore, India</div>
+        <div class="timeline-desc">
+          Taught strength of materials, theory of elasticity, theory of vibration, and avionics for undergraduate students.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Credentials</div>
+      <h2 class="section-title"><em>Education</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid">
+
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-degree">Ph.D.</div>
+        <div class="edu-field">Mechanical Engineering</div>
+        <div class="edu-school">National Taiwan University of Science and Technology</div>
+        <div class="edu-year">2017 – 2021 · Taiwan</div>
+        <div class="edu-thesis">
+          <strong>Dissertation:</strong> Acoustical Influence on the Synthesis of Hybrid Transition Metal Oxide Nanomaterials for Multifunctional Sensing Applications
+          <br /><br /><strong>Advisor:</strong> Prof. Shih-Hsun Chen
+        </div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-degree">M.Tech</div>
+        <div class="edu-field">Aeronautical Engineering</div>
+        <div class="edu-school">Hindustan University</div>
+        <div class="edu-year">2011 – 2013 · India</div>
+        <div class="edu-thesis">
+          <strong>Dissertation:</strong> FEM-Based Fatigue Analysis on Spar Lugs of Lightweight Aircraft
+        </div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-3">
+        <div class="edu-degree">B.E.</div>
+        <div class="edu-field">Aeronautical Engineering</div>
+        <div class="edu-school">Anna University</div>
+        <div class="edu-year">2006 – 2010 · India</div>
+        <div class="edu-thesis">
+          <strong>Dissertation:</strong> Microstructural and Mechanical Evaluation of SiC Reinforced 8090 Al–Li Metal Matrix Composites
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Research Output</div>
+      <h2 class="section-title">Journal <em>Publications</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="pub-list">
+
+      <div class="pub-card reveal">
+        <div class="pub-num">01</div>
+        <div class="pub-content">
+          <div class="pub-title">High-performance Electrochemical Sensors Using Sn-Bi₂O₃ Nanoparticle on Graphene Oxide Nanocomposite for Selective Detection of Antibiotic in Diverse Environmental Samples — Krishnanpandi, Munusamy, <strong>Vivekanandan AK</strong>, et al.</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Journal of the Taiwan Institute of Chemical Engineers</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2025</span>
+            <span class="pub-if">IF: 5.5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">02</div>
+        <div class="pub-content">
+          <div class="pub-title">Progress and Perspective in Harnessing MXene–Carbon-Based Composites (0–3D): Synthesis, Performance, and Applications — Muthukutty, Kumar, <strong>Vivekanandan AK</strong>, et al.</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Chemosphere</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2024</span>
+            <span class="pub-if">IF: 8.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">03</div>
+        <div class="pub-content">
+          <div class="pub-title">Growth Kinetics of Crumb-Like Structure Formation on SnO₂ Nanowires During Direct Oxidation — <strong>Vivekanandan AK</strong>, Chang SF, Liu ZY, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Heliyon</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2023</span>
+            <span class="pub-if">IF: 3.4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">04</div>
+        <div class="pub-content">
+          <div class="pub-title">Tailoring InSb Nanowires for High Thermoelectric Performance Using AAO Template-Assisted Die-Casting Process — <strong>Vivekanandan AK</strong>, Lee CW, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Nanomaterials</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2022</span>
+            <span class="pub-if">IF: 4.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">05</div>
+        <div class="pub-content">
+          <div class="pub-title">Flower-Like NiCo₂O₄ Nanoflake Surface Covered on Carbon Nanolayer for High-Performance Electro-Oxidation of Non-Enzymatic Glucose Biosensor — Sivakumar, <strong>Vivekanandan AK</strong>, et al.</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Materials Today Chemistry</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2022</span>
+            <span class="pub-if">IF: 6.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">06</div>
+        <div class="pub-content">
+          <div class="pub-title">Size-Controllable Zinc Oxide Nanowires Fabricated via Die-Casting and Oxidation Process — <strong>Vivekanandan AK</strong>, Azher K, Chang SF, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Journal of Alloys and Compounds</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2021</span>
+            <span class="pub-if">IF: 5.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">07</div>
+        <div class="pub-content">
+          <div class="pub-title">Effect of MoS₂ Solution on Reducing Wall Thickness of ZnO Nanotubes to Enhance Hydrogen Gas Sensing Properties — <strong>Vivekanandan AK</strong>, Huang BR, Saravanan A, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Journal of Alloys and Compounds</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2021</span>
+            <span class="pub-if">IF: 5.8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">08</div>
+        <div class="pub-content">
+          <div class="pub-title">Novel Construction of Barium Tungstate Unified Oxidised Carbon Black Composite for Low Potential Detection of Antihistamine Drug Promethazine Hydrochloride — Muthukutty, <strong>Vivekanandan AK</strong>, et al.</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Composites Part B</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2021</span>
+            <span class="pub-if">IF: 12.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">09</div>
+        <div class="pub-content">
+          <div class="pub-title">Intermetallic Compound Cu₂Sb Nanoparticle for Effective Electrocatalytic Oxidation of Antibiotic Drug Sulphadiazine — <strong>Vivekanandan AK</strong>, Muthukutty B, Chen SM, Sivakumar M, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">ACS Sustainable Chemistry &amp; Engineering</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2020</span>
+            <span class="pub-if">IF: 7.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">10</div>
+        <div class="pub-content">
+          <div class="pub-title">Sonochemical Synthesis of Nickel-Manganous Oxide Nanocrumbs Decorated Partially Reduced Graphene Oxide for Electrochemical Detection of Metronidazole — <strong>Vivekanandan AK</strong>, Subash V, Chen SM, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Ultrasonics Sonochemistry</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2020</span>
+            <span class="pub-if">IF: 8.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">11</div>
+        <div class="pub-content">
+          <div class="pub-title">Ultrasonic-Assisted Synthesis of Nickel Tungstate Nanoparticles on PEDOT:PSS for Electrochemical Detection of Caffeic Acid — <strong>Vivekanandan AK</strong>, Sivakumar M, Chen SM, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Materials Today Communications</span>
+            <span class="pub-tag q2">Q2</span>
+            <span class="pub-tag year">2021</span>
+            <span class="pub-if">IF: 3.7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">12</div>
+        <div class="pub-content">
+          <div class="pub-title">Electrocatalytic Detection of Noxious Antioxidant in Fruit Samples with Support of Cu@Nanoporous Carbon Modified Sensor — Sivakumar M, Muthukutty B, Chen SM, <strong>Vivekanandan AK</strong>, Chen SH</div>
+          <div class="pub-meta">
+            <span class="pub-journal">Chemosphere</span>
+            <span class="pub-tag q1">Q1</span>
+            <span class="pub-tag year">2022</span>
+            <span class="pub-if">IF: 8.1</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Research &amp; Industrial</div>
+      <h2 class="section-title">Key <em>Projects</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-tag-area">
+          <span class="proj-tag">Postdoc</span>
+          <span class="proj-tag blue">2025–2026</span>
+        </div>
+        <div class="project-title">ZnO Nanowire Fabrication via Vacuum Die-Casting and Thermal Oxidation</div>
+        <div class="project-desc">Collaboration with National Yang Ming Chiao Tung University. Focus on process optimization for high-aspect-ratio zinc oxide nanowires for advanced sensing applications. Role: Data Curation &amp; Original Draft Writing.</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-tag-area">
+          <span class="proj-tag">Postdoc</span>
+          <span class="proj-tag blue">2024–2025</span>
+        </div>
+        <div class="project-title">Nb₂O₅-Reinforced Mg-Al Alloy Matrix Composites after Heat Treatment</div>
+        <div class="project-desc">Collaboration with National Taipei University of Technology. Investigating the effects of heat treatment on mechanical properties of magnesium-aluminum alloy composites. Role: Data Curation &amp; Original Draft Writing.</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-tag-area">
+          <span class="proj-tag">Funded</span>
+          <span class="proj-tag blue">2023–2025</span>
+        </div>
+        <div class="project-title">Surface Engineering for Enhanced Aerospace Aluminium Corrosion Protection</div>
+        <div class="project-desc">Industry-funded project at Annasaheb Dange College of Engineering &amp; Technology. Developed advanced surface coatings using PEO and anodization to improve corrosion resistance in aerospace-grade aluminium alloys.</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-4">
+        <div class="project-tag-area">
+          <span class="proj-tag">Industrial</span>
+          <span class="proj-tag blue">2024–2025</span>
+        </div>
+        <div class="project-title">Magnetic Foot Hexapod Robot for Chimney Inspection</div>
+        <div class="project-desc">In collaboration with KUB Industries, Pune. Designed and built a hexapod robot with aluminum joints, 3D-printed foot attachments, and servo-driven tripod gait for stable locomotion on vertical and inclined metallic surfaces.</div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-tag-area">
+          <span class="proj-tag">Project Leader</span>
+          <span class="proj-tag blue">2021–2022</span>
+        </div>
+        <div class="project-title">Single Nanowire Thermoelectric Devices (FIB &amp; RIE)</div>
+        <div class="project-desc">Led the design and development of single nanowire thermoelectric devices using FIB and RIE techniques at NYMC, in collaboration with Academia Sinica, Taiwan. Focused on InSb and ZnO nanowire architectures.</div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-tag-area">
+          <span class="proj-tag">Sub-Project</span>
+          <span class="proj-tag blue">2021–2022</span>
+        </div>
+        <div class="project-title">Integrated Hydrogen Gas Sensing System</div>
+        <div class="project-desc">Sub-project leader for an integrated H₂ gas sensing platform developed in partnership with National Taipei University of Technology and King Saud University, Saudi Arabia, using ZnO nanostructure-based sensor elements.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">Technical <em>Skills</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-title"><span class="icon">⚗️</span> Materials &amp; Processing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PEO Coating</span>
+          <span class="skill-tag">AAO Template</span>
+          <span class="skill-tag">Sonochemical Synthesis</span>
+          <span class="skill-tag">Surface Treatment</span>
+          <span class="skill-tag">Additive Manufacturing</span>
+          <span class="skill-tag">Nanofabrication</span>
+          <span class="skill-tag">Die Casting</span>
+          <span class="skill-tag">Thermal Oxidation</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-title"><span class="icon">🔭</span> Characterization</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SEM</span>
+          <span class="skill-tag">TEM</span>
+          <span class="skill-tag">XRD</span>
+          <span class="skill-tag">Raman Spectroscopy</span>
+          <span class="skill-tag">FTIR</span>
+          <span class="skill-tag">FIB</span>
+          <span class="skill-tag">EDX</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-3">
+        <div class="skill-group-title"><span class="icon">💻</span> Simulation &amp; Analysis</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ANSYS</span>
+          <span class="skill-tag">SolidWorks</span>
+          <span class="skill-tag">MSC Adams</span>
+          <span class="skill-tag">FEA</span>
+          <span class="skill-tag">CAD Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-4">
+        <div class="skill-group-title"><span class="icon">🛠️</span> Fabrication &amp; Testing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Ultrasonic Tool Design</span>
+          <span class="skill-tag">Precision Machining</span>
+          <span class="skill-tag">Microfabrication</span>
+          <span class="skill-tag">Electrochemical Testing</span>
+          <span class="skill-tag">Gas Sensing Systems</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title"><span class="icon">📚</span> Research Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Journal Reviewer</span>
+          <span class="skill-tag">Grant Writing</span>
+          <span class="skill-tag">Data Curation</span>
+          <span class="skill-tag">Technical Writing</span>
+          <span class="skill-tag">International Collaboration</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title"><span class="icon">🎓</span> Teaching</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Composite Materials</span>
+          <span class="skill-tag">Strength of Materials</span>
+          <span class="skill-tag">Thermodynamics</span>
+          <span class="skill-tag">FEM</span>
+          <span class="skill-tag">Avionics</span>
+          <span class="skill-tag">Vibration Theory</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-title">Achievements &amp; <em>Awards</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="achieve-grid">
+
+      <div class="achieve-card reveal reveal-delay-1">
+        <div class="achieve-icon">🏆</div>
+        <div class="achieve-content">
+          <h4>Young Researcher of the Year 2020</h4>
+          <p>Awarded by TTS, Taiwan, for excellence in both research and teaching contributions</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-2">
+        <div class="achieve-icon">🎓</div>
+        <div class="achieve-content">
+          <h4>Full PhD Scholarship (2017–2021)</h4>
+          <p>Recipient of full scholarship at National Taiwan University of Science and Technology</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-3">
+        <div class="achieve-icon">📖</div>
+        <div class="achieve-content">
+          <h4>Active Journal Reviewer</h4>
+          <p>Peer reviewer for Journal of Alloys and Compounds, Sensors and Actuators B, and Electrochimica Acta</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-1">
+        <div class="achieve-icon">🎤</div>
+        <div class="achieve-content">
+          <h4>Invited Speaker — ICSET-22</h4>
+          <p>"Futuristic Thermoelectric Materials" — 7th International Conference on Science, Engineering and Technology, Coimbatore, India, April 2023</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-2">
+        <div class="achieve-icon">🎤</div>
+        <div class="achieve-content">
+          <h4>Invited Speaker — Mahindra Lecture Series</h4>
+          <p>"Smart Materials in Thermoelectric Energy Harvesting" — Mahindra Engineering College, Salem, India, May 2022</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-3">
+        <div class="achieve-icon">🎤</div>
+        <div class="achieve-content">
+          <h4>Invited Speaker — Vardhaman College</h4>
+          <p>"Ultrasonic Assisted Manufacturing Process" — Department of Mechanical Engineering, Hyderabad, India, December 2021</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-1">
+        <div class="achieve-icon">📜</div>
+        <div class="achieve-content">
+          <h4>NPTEL Certification — Corrosion Protection Methods</h4>
+          <p>Completed NPTEL online certification course on corrosion protection engineering</p>
+        </div>
+      </div>
+
+      <div class="achieve-card reveal reveal-delay-2">
+        <div class="achieve-icon">📗</div>
+        <div class="achieve-content">
+          <h4>Book Chapter — IWP Publishing</h4>
+          <p>"Sustainable Wastewater Treatment using Magnetic Nanohybrids" in Nanobiohybrids for Advanced Wastewater Treatment and Energy Recovery (ISBN: 9781789063585), 2023</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Connect</div>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-left reveal">
+        <h3>Open to Collaborations &amp; Opportunities</h3>
+        <p>
+          Whether you're interested in research partnerships, academic collaborations, joint publications,
+          or invited talks in materials science, nanotechnology, or aerospace engineering — I'd love to hear from you.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:vivekak77@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <span class="contact-link-text">vivekak77@gmail.com</span>
+          </a>
+          <a href="tel:+917708969010" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            <span class="contact-link-text">+91 7708969010</span>
+          </a>
+          <a href="https://linkedin.com/in/vivekanandan-ak" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon">🔗</div>
+            <span class="contact-link-text">linkedin.com/in/vivekanandan-ak</span>
+          </a>
+          <a href="https://scholar.google.com.tw/citations?user=urPd1vwAAAAJ&hl=en" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon">📚</div>
+            <span class="contact-link-text">Google Scholar Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right reveal reveal-delay-2">
+        <h4>Current &amp; Active Collaborations</h4>
+        <div class="collab-item">
+          <div class="collab-dot"></div>
+          <div class="collab-text">
+            <strong>National Yang Ming Chiao Tung University, Taiwan (2025–2026)</strong>
+            ZnO Nanowire Fabrication via Vacuum Die-Casting and Thermal Oxidation
+          </div>
+        </div>
+        <div class="collab-item">
+          <div class="collab-dot"></div>
+          <div class="collab-text">
+            <strong>National Taipei University of Technology, Taiwan (2024–2025)</strong>
+            Nb₂O₅-Reinforced Mg-Al Alloy Matrix Composites — Heat Treatment Effects
+          </div>
+        </div>
+        <div class="collab-item">
+          <div class="collab-dot"></div>
+          <div class="collab-text">
+            <strong>National Tsing Hua University (2025–Present)</strong>
+            High-Entropy Materials via Additive Manufacturing (Current Postdoc)
+          </div>
+        </div>
+        <div class="collab-item">
+          <div class="collab-dot" style="background: var(--accent-gold);"></div>
+          <div class="collab-text">
+            <strong>Under Review (2025)</strong>
+            Effect of Nb₂O₅ on AZ31 Alloy Mechanical Properties and Hydrogen Storage — Materials Chemistry and Physics
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Dr. <span>Vivekanandan</span> A K</div>
+  <div class="footer-copy">© 2025 · Materials Scientist &amp; Nanotechnology Researcher · National Tsing Hua University, Taiwan</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<div id="backTop" title="Back to top">↑</div>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Back to top
+  document.getElementById('backTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Stagger sibling reveals
+  document.querySelectorAll('.pub-list, .achieve-grid, .projects-grid, .edu-grid, .skills-grid').forEach(container => {
+    const children = container.querySelectorAll('.reveal');
+    children.forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.07}s`;
+    });
+  });
+</script>
+</body>
+</html>
